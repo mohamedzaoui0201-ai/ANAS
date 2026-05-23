@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lady, Assia | Forever Yours ❤️</title>
+    <style>
+        :root {
+            --primary-color: #4a000e; 
+            --main-burgundy: #600018; 
+            --card-burgundy: #2d000a; 
+            --secondary-color: #f5e6e8; 
+            --accent-gold: #d4af37; 
+            --light-gold: #fff7d6; 
+            --dark-text: #ffffff; 
+            --soft-text: #e0c3c7; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: #1a0005; 
+            color: var(--dark-text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(to bottom, #1a0005, #3a000f, #220008);
+        }
+
+        /* 👑 Royal Scroll Message Section */
+        .royal-scroll-container {
+            max-width: 800px;
+            margin: 60px auto 20px auto;
+            padding: 20px;
+        }
+
+        .royal-scroll {
+            background: linear-gradient(135deg, #2d000a, #420010);
+            border: 4px double var(--accent-gold);
+            border-radius: 4px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .royal-scroll::before, .royal-scroll::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-gold);
+        }
+        .royal-scroll::before { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .royal-scroll::after { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .royal-crown {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            display: inline-block;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            animation: crownFloat 3s infinite ease-in-out;
+        }
+
+        .royal-title {
+            font-size: 3.2rem;
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .royal-subtitle {
+            font-size: 1.35rem;
+            color: var(--secondary-color);
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.9;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            padding-top: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #310007, var(--main-burgundy), #4a000e);
+            color: white;
+            text-align: center;
+            padding: 110px 20px;
+            position: relative;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+            border-bottom: 5px solid var(--accent-gold);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', 'Georgia', serif;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            animation: softPulse 2s infinite ease-in-out;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            font-style: italic;
+            color: var(--accent-gold);
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .prelude {
+            text-align: center;
+            padding: 40px;
+            background: rgba(45, 0, 10, 0.75);
+            border-radius: 20px;
+            margin-bottom: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .prelude h3 {
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .prelude p {
+            font-size: 1.15rem;
+            color: var(--soft-text);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(45, 0, 10, 0.8);
+            border-radius: 20px;
+            padding: 45px;
+            margin: 50px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            border-right: 5px solid var(--accent-gold);
+            border-left: 1px solid rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(8px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(212, 175, 55, 0.15);
+            background: rgba(55, 0, 12, 0.85);
+        }
+
+        h2 {
+            color: var(--accent-gold);
+            margin-bottom: 35px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 15px;
+            display: inline-block;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .timeline {
+            position: relative;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 35px;
+            margin-left: 15px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 8px;
+            background: var(--accent-gold);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 3px solid var(--card-burgundy);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .timeline-item p {
+            color: var(--soft-text);
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .beauty-intro {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--soft-text);
+            line-height: 1.9;
+        }
+
+        .beauty-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .beauty-grid { grid-template-columns: 1fr; }
+        }
+
+        .beauty-item {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 25px;
+            border-radius: 15px;
+            border-top: 4px solid var(--accent-gold);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .beauty-item:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .beauty-item h3 {
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .beauty-item p {
+            font-size: 1.05rem;
+            color: var(--soft-text);
+        }
+
+        .gift-box {
+            text-align: center;
+            background: linear-gradient(135deg, #4a000e, #700014);
+            color: white;
+            padding: 55px;
+            border-radius: 25px;
+            border: 3px solid var(--accent-gold);
+            position: relative;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .gift-box h2 {
+            color: var(--accent-gold);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .gift-icon {
+            font-size: 5rem;
+            animation: floatAndBounce 2.5s infinite ease-in-out;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .gift-box p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.9;
+            color: var(--secondary-color);
+        }
+
+        /* 🎂 Improved Cake Container Area */
+        .cake-container {
+            text-align: center;
+            padding: 40px;
+            margin: 50px 0;
+            background: rgba(74, 0, 14, 0.5);
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+            cursor: pointer; /* Makes the entire block clickable */
+        }
+
+        .cake-container h3 {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .cake-container .instruction {
+            font-size: 1.1rem;
+            color: var(--soft-text);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .cake {
+            width: 200px;
+            height: 140px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .layer {
+            display: block;
+            background: #800020; 
+            width: 200px;
+            height: 50px;
+            border-radius: 10px 10px 4px 4px;
+            position: absolute;
+            bottom: 0;
+            border-bottom: 4px solid #4a000e;
+            box-shadow: inset 0 5px 0 rgba(255,255,255,0.1);
+        }
+
+        .layer-2 {
+            width: 160px;
+            height: 45px;
+            bottom: 45px;
+            left: 20px;
+            background: #9a1a36;
+            border-bottom-color: #600018;
+        }
+
+        .layer-3 {
+            width: 120px;
+            height: 40px;
+            bottom: 85px;
+            left: 40px;
+            background: var(--accent-gold);
+            border-bottom-color: #b38f24;
+        }
+
+        .layer::after {
+            content: '••••••••••••••••••••';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            color: #fff4f6;
+            font-size: 22px;
+            overflow: hidden;
+            line-height: 10px;
+            letter-spacing: -2px;
+            opacity: 0.8;
+        }
+
+        .candles-group {
+            position: absolute;
+            top: -15px;
+            left: 50px;
+            width: 100px;
+            height: 40px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 2;
+        }
+
+        .candle {
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(to top, #fff, var(--secondary-color));
+            border-radius: 3px 3px 0 0;
+            position: relative;
+        }
+
+        .flame {
+            width: 12px;
+            height: 18px;
+            background: radial-gradient(circle, #fff7d6 20%, #d4af37 60%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -20px;
+            left: -2px;
+            animation: flicker 0.6s infinite alternate ease-in-out;
+            box-shadow: 0 0 10px var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+
+        .smoke {
+            width: 2px;
+            height: 0px;
+            background: rgba(200,200,200,0.5);
+            position: absolute;
+            top: -20px;
+            left: 3px;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        /* Classes applied via JavaScript when blown */
+        .cake-container.candles-blown .flame {
+            opacity: 0 !important;
+            transform: scale(0) !important;
+        }
+
+        .cake-container.candles-blown .smoke {
+            animation: riseSmoke 1.5s ease-out forwards !important;
+        }
+
+        .wish-message {
+            margin-top: 30px;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+        }
+
+        .cake-container.candles-blown .wish-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .love-letter {
+            background: rgba(45, 0, 10, 0.85);
+            border: 3px dashed var(--accent-gold);
+            padding: 50px;
+            text-align: center;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .love-letter p {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .highlight-love {
+            font-size: 2.8rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            display: block;
+            margin: 25px 0;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 10px rgba(212, 175, 55, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .promise-statement {
+            font-size: 1.35rem;
+            font-style: italic;
+            color: white;
+            font-weight: 600;
+            margin-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            padding-top: 20px;
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.15) rotate(1deg); opacity: 0.9; }
+        }
+
+        @keyframes riseSmoke {
+            0% { height: 0; opacity: 0; transform: translateX(0); }
+            30% { height: 15px; opacity: 0.7; transform: translateX(-2px); }
+            100% { height: 40px; opacity: 0; transform: translateX(4px); }
+        }
+
+        @keyframes softPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floatAndBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: var(--soft-text);
+            font-size: 1rem;
+            background-color: rgba(26, 0, 5, 0.9);
+            margin-top: 60px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <div class="royal-scroll-container">
+        <div class="royal-scroll">
+            <div class="royal-crown">👑</div>
+            <div class="royal-title">For My Lady, Assia</div>
+            <div class="royal-subtitle">A decree of boundless admiration, dedicated strictly to the queen of this day, whose elegance commands the stars and whose presence rewrites the beauty of the world.</div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Happy Birthday, Assia! 🎉</h1>
+        <p>Celebrating the incredible June soul who rewrote the meaning of grace ✨</p>
+    </header>
+
+    <div class="container">
+
+        <div class="prelude">
+            <h3>To a Very Special Soul...</h3>
+            <p>Some people cross our paths and leave a faint mark, but you arrived like a beautiful summer breeze, transforming everything into gold. This page is a small monument to your life, your breathtaking presence, and the boundless future that awaits you.</p>
+        </div>
+
+        <div class="card">
+            <h2>📖 Her Fascinating Life Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">June 5th, 2008</div>
+                    <div class="timeline-title">The Dawn of a Beautiful Soul</div>
+                    <p>On this magical summer day, the world welcomed Assia. From the very moment she drew her first breath, she brought a brand-new light to the universe. Her birth was not just an ordinary event; it was the elegant beginning of a unique story filled with purpose, magic, and destiny.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">The Childhood Years</div>
+                    <p>As a young girl, Assia possessed a spirit that was remarkably vibrant and endlessly curious. Her early steps were guided by an innate sense of wonder, and her laughter was a sweet melody that brought genuine happiness to anyone around her. She grew up absorbing the beauty of the world, building the core of the incredible person she is today.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Navigating and Embracing Growth</div>
+                    <p>Growing older meant stepping into deeper waters, and Assia met every wave with absolute grace. She transitioned into a brilliant young woman who treats life’s challenges not as obstacles, but as exciting chapters of her growth. Her journey became a fascinating tapestry woven with wisdom, deep thoughts, and an ever-evolving ambition.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">A Path of True Distinction</div>
+                    <p>Assia has consistently proven that she is defined by distinction. Through her personal achievements, her kindness, and her daily choices, she has carved out a fascinating path. Everyone who shares in her journey is left inspired by her resilience, her gentle power, and the quiet confidence with which she carries herself.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">The Present & Beyond</div>
+                    <div class="timeline-title"> A Magnificent New Chapter Begins</div>
+                    <p>Today, as she stands proudly in the present, she blows out another candle on her cake, turning a brand-new page. This milestone marks the start of an even more thrilling, adventurous, and successful era. The chapters yet unwritten are bound to be the most breathtaking ones yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>✨ The Symphony of Her Beauty</h2>
+            <p class="beauty-intro">To speak of Assia without acknowledging her spellbinding beauty would be to leave the story incomplete. She carries a rare aesthetic harmony, where external perfection perfectly mirrors the purity of her soul:</p>
+            
+            <div class="beauty-grid">
+                <div class="beauty-item">
+                    <h3> Her Enchanting Eyes</h3>
+                    <p>Her eyes possess a profound, deep language that speaks directly to the heart without uttering a single word. They are filled with an unforgettable warmth and an endless clarity—looking into them feels exactly like discovering the hidden, brilliant constellations of a calm starry night sky.</p>
+                </div>
+                <div class="beauty-item">
+                    <h3> Her Gorgeous Hair</h3>
+                    <p>Her hair flows with an elegant, silky, and mesmerizing grace. It perfectly frames her beautiful face like a priceless frame around a masterfully crafted painting, adding a flawless touch of natural charm, luxury, and captivating elegance to her every movement.</p>
+                </div>
+                <div class="beauty-item">
+                    <h3> Her Radiant Smile</h3>
+                    <p>Her smile has the rare power to completely disarm any room she enters. It is genuine, pure, and bright enough to melt away the heaviest shadows, acting as a direct reflection of the kindness and joy she carries deep within her heart.</p>
+                </div>
+                <div class="beauty-item">
+                    <h3>👑 Her Majestic Presence</h3>
+                    <p>Beyond individual features, it is her total aura that fascinates. Assia carries herself with a gentle majesty, a seamless blend of poise and modesty that makes her unforgettable and utterly breathtaking to everyone she meets.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card gift-box">
+            <div class="gift-icon">🎁</div>
+            <h2>The Ultimate Birthday Gift</h2>
+            <p>This special gift is far more than just a material token; it is a physical symbol of the priceless and irreplaceable space you occupy in my heart. Because a soul as beautiful as yours deserves nothing less than perfection, this surprise is wrapped carefully in boundless love, infinite admiration, and deepest respect. May it bring a bright spark of joy to your day, just as you bring joy to my entire world.</p>
+        </div>
+
+        <div class="cake-container" id="cakeCard" onclick="blowCandles()" ontouchstart="blowCandles()">
+            <h3>Make a Wish, Assia ✨</h3>
+            <p class="instruction">Click anywhere on this card to blow out the candles!</p>
+            <div class="cake">
+                <div class="candles-group">
+                    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                </div>
+                <div class="layer layer-3"></div>
+                <div class="layer layer-2"></div>
+                <div class="layer layer-1"></div>
+            </div>
+            <div class="wish-message">May all your beautiful dreams come true tonight! 🌟🎈</div>
+        </div>
+
+        <div class="card love-letter">
+            <h2>❤️ An Eternal Promise From My Heart</h2>
+            <p>Assia, on this incredibly significant and beautiful day, I want to step away from all the noise and share a deeply sincere, unalterable truth with you from the absolute depths of my being:</p>
+            
+            <span class="highlight-love">I love you so much! 💖</span>
+            
+            <p>You are my happiness, my inspiration, and the most beautiful reality I have ever known. Your presence in my life is a blessing that I thank the universe for every single day.</p>
+            
+            <p class="promise-statement">It is my deepest, most passionate wish and absolute hope to always stay right by your side. I want to walk with you through all the years to come—sharing every single laugh, supporting you through every dream, celebrating your victories, and cherishing every single moment together as our lives unfold beautifully side by side.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        Handcrafted with infinite love and devotion for Assia on her special milestone 🎈 2026
+    </footer>
+
+    <script>
+        // Starfield Background Script
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+
+        let stars = [];
+        const numStars = 130; 
+        let lastScrollY = window.scrollY;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5; 
+                this.baseAlpha = Math.random() * 0.6 + 0.4;
+                this.alpha = this.baseAlpha;
+                this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+                this.color = Math.random() > 0.3 ? '#d4af37' : '#fff7d6'; 
+                this.parallaxFactor = Math.random() * 0.4 + 0.1; 
+            }
+
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.alpha;
+                ctx.shadowBlur = this.size * 3;
+                ctx.shadowColor = '#d4af37';
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update(scrollDelta) {
+                this.alpha += this.twinkleSpeed;
+                if (this.alpha > 1 || this.alpha < 0.1) {
+                    this.twinkleSpeed = -this.twinkleSpeed;
+                }
+
+                this.y -= scrollDelta * this.parallaxFactor;
+
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                } else if (this.y > canvas.height + 10) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+        initStars();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let currentScrollY = window.scrollY;
+            let scrollDelta = currentScrollY - lastScrollY;
+            lastScrollY = currentScrollY;
+
+            stars.forEach(star => {
+                star.update(scrollDelta);
+                star.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 🎂 Improved Cake Blown Logic
+        function blowCandles() {
+            const cakeCard = document.getElementById('cakeCard');
+            if(!cakeCard.classList.contains('candles-blown')) {
+                cakeCard.classList.add('candles-blown');
+            }
+        }
+    </script>
+
+</body>
+</html>
